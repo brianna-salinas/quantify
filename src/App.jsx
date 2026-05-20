@@ -13,12 +13,13 @@ export default function App() {
     <SettingsProvider>
       <QuotesProvider>
         <BrowserRouter>
-          <div style={{ display: 'flex', minHeight: '100vh' }}>
+          <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg)' }}>
             <Sidebar />
             <main style={{ flex: 1, overflowY: 'auto', minWidth: 0 }}>
               <Routes>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/nueva" element={<NuevaCotizacion />} />
+                <Route path="/cotizacion/:id" element={<NuevaCotizacion />} />
                 <Route path="/historial" element={<Historial />} />
                 <Route path="/proyectos" element={<Proyectos />} />
                 <Route path="/configuracion" element={<Configuracion />} />

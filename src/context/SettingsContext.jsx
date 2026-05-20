@@ -3,32 +3,30 @@ import { createContext, useContext, useState } from 'react'
 const Ctx = createContext(null)
 
 const DEFAULTS = {
-  companyName: 'Mi Empresa',
-  hourlyRateUSD: 35,
+  hourlyRateUSD: 50,
   exchangeRate: 3.75,
   includeIGV: false,
   igvRate: 18,
-  defaultComplexityMultiplier: 1.0,
-  // AI provider settings
-  provider: 'groq',       // 'groq' | 'gemini' | 'openai'
+  defaultComplexityMultiplier: 1,
   apiKey: '',
+  provider: 'groq',
 }
 
 export function SettingsProvider({ children }) {
   const [settings, setSettings] = useState(() => {
-    try {
-      const s = localStorage.getItem('quotify_v2_settings')
-      return s ? { ...DEFAULTS, ...JSON.parse(s) } : DEFAULTS
-    } catch { return DEFAULTS }
+    try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('quotify_settings') || '{}') } }
+    catch { return DEFAULTS }
   })
 
-  const update = (patch) => {
-    const next = { ...settings, ...patch }
-    setSettings(next)
-    localStorage.setItem('quotify_v2_settings', JSON.stringify(next))
+  const updateSettings = (changes) => {
+    setSettings(prev => {
+      const next = { ...prev, ...changes }
+      localStorage.setItem('quotify_settings', JSON.stringify(next))
+      return next
+    })
   }
 
-  return <Ctx.Provider value={{ settings, update }}>{children}</Ctx.Provider>
+  return <Ctx.Provider value={{ settings, updateSettings }}>{children}</Ctx.Provider>
 }
 
 export const useSettings = () => useContext(Ctx)

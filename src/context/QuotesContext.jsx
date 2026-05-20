@@ -2,95 +2,76 @@ import { createContext, useContext, useState } from 'react'
 
 const Ctx = createContext(null)
 
+const LSKEY = 'quotify_pro_v3'
+
+function loadDB() {
+  try { return JSON.parse(localStorage.getItem(LSKEY) || '{"quotes":[],"projects":[]}') }
+  catch { return { quotes: [], projects: [] } }
+}
+
+function saveDB(db) {
+  localStorage.setItem(LSKEY, JSON.stringify(db))
+}
+
 export function QuotesProvider({ children }) {
-  const [quotes, setQuotes] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('quotify_v2_quotes') || '[]') }
-    catch { return [] }
-  })
+  const [db, setDB] = useState(loadDB)
 
-  const [projects, setProjects] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('quotify_v2_projects') || '[]') }
-    catch { return [] }
-  })
-
-  const saveQuotes = (next) => {
-    setQuotes(next)
-    localStorage.setItem('quotify_v2_quotes', JSON.stringify(next))
+  const updateDB = (fn) => {
+    setDB(prev => {
+      const next = fn({ ...prev, quotes: [...prev.quotes], projects: [...prev.projects] })
+      saveDB(next)
+      return next
+    })
   }
 
-  const saveProjectsState = (next) => {
-    setProjects(next)
-    localStorage.setItem('quotify_v2_projects', JSON.stringify(next))
-  }
-
-  const save = (q) => {
-    const entry = { ...q, id: Date.now(), createdAt: new Date().toISOString() }
-    const next = [entry, ...quotes]
-    saveQuotes(next)
+  // ── QUOTES ──
+  const saveQuote = (idea, result) => {
+    const entry = { id: Date.now(), idea, result, createdAt: new Date().toISOString() }
+    updateDB(d => { d.quotes = [entry, ...d.quotes]; return d })
     return entry
   }
 
-  const updateQuote = (id, patch) => {
-    const next = quotes.map(q => q.id === id ? { ...q, ...patch } : q)
-    saveQuotes(next)
+  const updateQuote = (id, changes) => {
+    updateDB(d => {
+      d.quotes = d.quotes.map(q => q.id === id ? { ...q, ...changes, updatedAt: new Date().toISOString() } : q)
+      return d
+    })
   }
 
-  const remove = (id) => {
-    saveQuotes(quotes.filter(q => q.id !== id))
+  const removeQuote = (id) => {
+    updateDB(d => {
+      d.quotes = d.quotes.filter(q => q.id !== id)
+      d.projects = d.projects.filter(p => p.quoteId !== id)
+      return d
+    })
   }
 
-  const clear = () => {
-    setQuotes([])
-    localStorage.removeItem('quotify_v2_quotes')
+  const clearQuotes = () => updateDB(d => { d.quotes = []; d.projects = []; return d })
+
+  // ── PROJECTS ──
+  const addProject = (quoteId, form) => {
+    const proj = { id: Date.now(), quoteId, createdAt: new Date().toISOString(), ...form }
+    updateDB(d => { d.projects = [proj, ...d.projects]; return d })
+    return proj
   }
 
-  // Projects CRUD
-  const addProject = (proj) => {
-    const entry = {
-      ...proj,
-      id: proj.id || Date.now(),
-      createdAt: proj.createdAt || new Date().toISOString(),
-      status: proj.status || 'cotizacion', // cotizacion | activo | pausado | completado | cancelado
-      startDate: proj.startDate || null,
-      endDate: proj.endDate || null,
-      clientName: proj.clientName || '',
-      clientContact: proj.clientContact || '',
-      currentPhase: proj.currentPhase || 0,
-      notes: proj.notes || '',
-      cost: proj.cost || proj.result?.costo_total_usd || 0,
-    }
-    const next = [entry, ...projects]
-    saveProjectsState(next)
-    return entry
-  }
-
-  const updateProject = (id, patch) => {
-    const next = projects.map(p => p.id === id ? { ...p, ...patch } : p)
-    saveProjectsState(next)
+  const updateProject = (id, changes) => {
+    updateDB(d => {
+      d.projects = d.projects.map(p => p.id === id ? { ...p, ...changes, updatedAt: new Date().toISOString() } : p)
+      return d
+    })
   }
 
   const removeProject = (id) => {
-    saveProjectsState(projects.filter(p => p.id !== id))
-  }
-
-  const convertToProject = (quote) => {
-    const proj = addProject({
-      id: Date.now(),
-      quoteId: quote.id,
-      idea: quote.idea,
-      result: quote.result,
-      clientName: quote.clientName || '',
-      clientContact: quote.clientContact || '',
-      status: 'cotizacion',
-      cost: quote.result?.costo_total_usd || 0,
-    })
-    return proj
+    updateDB(d => { d.projects = d.projects.filter(p => p.id !== id); return d })
   }
 
   return (
     <Ctx.Provider value={{
-      quotes, save, updateQuote, remove, clear,
-      projects, addProject, updateProject, removeProject, convertToProject,
+      quotes: db.quotes,
+      projects: db.projects,
+      saveQuote, updateQuote, removeQuote, clearQuotes,
+      addProject, updateProject, removeProject,
     }}>
       {children}
     </Ctx.Provider>

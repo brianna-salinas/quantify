@@ -13,8 +13,8 @@ const Tag = ({ color, children }) => (
 )
 
 const Section = ({ title, children, style = {} }) => (
-  <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: '20px 22px', ...style }}>
-    <h3 style={{ margin: '0 0 14px', fontSize: 13, fontWeight: 700, fontFamily: 'var(--font-display)', color: '#c7d2fe', letterSpacing: '0.03em' }}>{title}</h3>
+  <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: '20px 22px', boxShadow: 'var(--shadow)', ...style }}>
+    <h3 style={{ margin: '0 0 14px', fontSize: 13, fontWeight: 700, color: 'var(--text)', letterSpacing: '0.03em' }}>{title}</h3>
     {children}
   </div>
 )

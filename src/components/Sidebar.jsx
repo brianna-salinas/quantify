@@ -1,80 +1,76 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Sparkles, History, Settings, Zap, FolderKanban } from 'lucide-react'
-import { useQuotes } from '../context/QuotesContext'
+import { LayoutDashboard, PlusCircle, History, FolderKanban, Settings } from 'lucide-react'
 
 const links = [
-  { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/nueva', icon: Sparkles, label: 'Nueva Cotización' },
-  { to: '/proyectos', icon: FolderKanban, label: 'Proyectos' },
-  { to: '/historial', icon: History, label: 'Historial' },
-  { to: '/configuracion', icon: Settings, label: 'Configuración' },
+  { to: '/',            icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/nueva',       icon: PlusCircle,      label: 'Nueva Cotización' },
+  { to: '/historial',   icon: History,         label: 'Cotizaciones' },
+  { to: '/proyectos',   icon: FolderKanban,    label: 'Proyectos' },
+  { to: '/configuracion', icon: Settings,      label: 'Configuración' },
 ]
 
 export default function Sidebar() {
-  const { projects } = useQuotes()
-  const activeProjects = projects.filter(p => p.status === 'activo')
-  const alertProjects = activeProjects.filter(p => {
-    if (!p.startDate || !p.result?.tiempo_total_semanas) return false
-    const start = new Date(p.startDate)
-    const totalWeeks = p.result.tiempo_total_semanas
-    const endDate = new Date(start.getTime() + totalWeeks * 7 * 24 * 60 * 60 * 1000)
-    const weeksLeft = Math.ceil((endDate - new Date()) / (7 * 24 * 60 * 60 * 1000))
-    return weeksLeft <= 2 && weeksLeft >= 0
-  })
-
   return (
     <aside style={{
-      width: 210, minHeight: '100vh', background: 'var(--surface)',
-      borderRight: '1px solid var(--border)', display: 'flex',
-      flexDirection: 'column', flexShrink: 0, position: 'sticky', top: 0, height: '100vh',
+      width: 220, minHeight: '100vh', background: 'var(--sidebar-bg)',
+      display: 'flex', flexDirection: 'column', flexShrink: 0,
+      position: 'sticky', top: 0, height: '100vh',
     }}>
-      <div style={{ padding: '24px 20px 18px', borderBottom: '1px solid var(--border)' }}>
+      {/* Logo */}
+      <div style={{ padding: '26px 20px 20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{
-            width: 32, height: 32, borderRadius: 9,
-            background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+            width: 38, height: 38, borderRadius: 12,
+            background: 'linear-gradient(135deg, #5b70f0, #7c4dff)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 4px 14px rgba(91,112,240,.45)',
           }}>
-            <Zap size={15} color="#fff" fill="#fff" />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, letterSpacing: '-0.01em' }}>Quotify</div>
-            <div style={{ fontSize: 9, color: 'var(--text-muted)', letterSpacing: '0.1em', fontWeight: 600 }}>AI STUDIO</div>
+            <div style={{ color: '#fff', fontWeight: 700, fontSize: 16, letterSpacing: '-0.01em', lineHeight: 1.2 }}>Quotify</div>
+            <div style={{ color: 'rgba(255,255,255,.4)', fontSize: 9, letterSpacing: '.12em', fontWeight: 600, marginTop: 1 }}>STUDIO PRO</div>
           </div>
         </div>
       </div>
 
-      <nav style={{ flex: 1, padding: '14px 10px', display: 'flex', flexDirection: 'column', gap: 2 }}>
+      {/* Nav */}
+      <nav style={{ flex: 1, padding: '4px 12px', display: 'flex', flexDirection: 'column', gap: 2 }}>
         {links.map(({ to, icon: Icon, label }) => (
           <NavLink key={to} to={to} end={to === '/'}
             style={({ isActive }) => ({
-              display: 'flex', alignItems: 'center', gap: 9, padding: '9px 12px',
-              borderRadius: 8, textDecoration: 'none',
-              color: isActive ? '#fff' : 'var(--text-soft)',
-              background: isActive ? 'rgba(99,102,241,0.15)' : 'transparent',
-              fontWeight: isActive ? 600 : 400, fontSize: 13,
-              borderLeft: isActive ? '2px solid var(--accent)' : '2px solid transparent',
-              transition: 'all 0.15s', position: 'relative',
-            })}>
+              display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px',
+              borderRadius: 9, textDecoration: 'none',
+              color: isActive ? '#fff' : 'var(--sidebar-text)',
+              background: isActive ? 'var(--sidebar-active)' : 'transparent',
+              fontWeight: isActive ? 600 : 400, fontSize: 13.5,
+              transition: 'all .15s',
+            })}
+            onMouseEnter={e => { if (!e.currentTarget.style.background.includes('0.15')) e.currentTarget.style.background = 'var(--sidebar-hover)' }}
+            onMouseLeave={e => { if (!e.currentTarget.style.background.includes('0.15')) e.currentTarget.style.background = 'transparent' }}
+          >
             {({ isActive }) => (
-              <>
-                <Icon size={15} color={isActive ? 'var(--accent)' : 'var(--text-muted)'} />
-                {label}
-                {to === '/proyectos' && alertProjects.length > 0 && (
-                  <span style={{
-                    marginLeft: 'auto', background: '#ef4444', color: '#fff',
-                    fontSize: 9, fontWeight: 800, padding: '1px 5px', borderRadius: 20,
-                  }}>{alertProjects.length}</span>
-                )}
-              </>
+              <><Icon size={16} color={isActive ? '#fff' : 'rgba(255,255,255,.55)'} />{label}</>
             )}
           </NavLink>
         ))}
       </nav>
 
-      <div style={{ padding: '14px 20px', borderTop: '1px solid var(--border)', fontSize: 10, color: 'var(--text-muted)', lineHeight: 1.7 }}>
-        Quotify AI v3.0<br />
-        <span style={{ color: 'var(--accent)', fontWeight: 600 }}>Groq · Gemini · OpenAI</span>
+      {/* CTA Button */}
+      <div style={{ padding: '14px 14px 22px' }}>
+        <NavLink to="/nueva" style={{ textDecoration: 'none' }}>
+          <div style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
+            padding: '10px 16px', borderRadius: 10,
+            background: 'linear-gradient(135deg, #5b70f0, #7c4dff)',
+            color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer',
+            boxShadow: '0 4px 14px rgba(91,112,240,.4)',
+          }}>
+            <span style={{ fontSize: 16, lineHeight: 1 }}>+</span> New Quote
+          </div>
+        </NavLink>
       </div>
     </aside>
   )
