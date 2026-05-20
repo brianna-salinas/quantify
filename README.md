@@ -49,23 +49,27 @@ http://localhost:3000
 
 
 ## Configura tu API Key desde:
-
+```bash
 Configuración → API Key
-⚙️ Variables de entorno (Opcional)
+```
 
-## Crear archivo .env
+## ⚙️ Variables de entorno (Opcional)
 
+Crear archivo .env
+
+```bash
 GROQ_API_KEY=gsk_...
 GEMINI_API_KEY=AIza...
 OPENAI_API_KEY=sk-...
+```
 
 ## 🛠️ Tecnologías
-React
-Node.js
-TailwindCSS
-Groq API
-Gemini API
-OpenAI API
+- React
+- Node.js
+- TailwindCSS
+- Groq API
+- Gemini API
+- OpenAI API
 
 ## 🎯 Objetivo
 
