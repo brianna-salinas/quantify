@@ -31,10 +31,13 @@ Analiza requerimientos, complejidad, tecnologías y costos en segundos mediante 
 ```bash
 npm install
 npm start
+```
 
 Abrir en:
 
+```bash
 http://localhost:3000
+```
 
 ## 🔑 API Keys
 
