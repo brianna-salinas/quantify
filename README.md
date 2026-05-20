@@ -1,28 +1,69 @@
 # ⚡ Quotify AI v2.0
 
-Cotizador de software con IA. Soporta Groq, Gemini y OpenAI.
+> Plataforma inteligente de cotización de software impulsada por IA.
 
-## Instalación
+Quotify AI transforma ideas de proyectos en cotizaciones profesionales utilizando inteligencia artificial.  
+Analiza requerimientos, complejidad, tecnologías y costos en segundos mediante integración con modelos como Groq, Gemini y OpenAI.
+
+---
+
+## ✨ Características
+
+- 🤖 Cotizaciones inteligentes con IA
+- ⚡ Soporte para Groq, Gemini y OpenAI
+- 📊 Dashboard moderno estilo SaaS
+- 📁 Gestión de proyectos
+- 📈 Análisis de complejidad
+- 💰 Estimación automática de costos
+- 🌙 Interfaz moderna Dark Mode
+- 🔐 Configuración de API Keys dentro de la app
+
+---
+
+## 📸 Preview
+
+![Quotify AI Dashboard](./preview.png)
+
+---
+
+## 🚀 Instalación
 
 ```bash
 npm install
 npm start
-```
 
-Abre http://localhost:3000
+Abrir en:
 
-## API Keys gratuitas
+http://localhost:3000
 
-| Proveedor | Link | Costo |
-|-----------|------|-------|
-| **Groq** (recomendado) | console.groq.com | 100% gratis |
-| Google Gemini | aistudio.google.com/app/apikey | Gratis con límites |
-| OpenAI | platform.openai.com/api-keys | De pago |
+## 🔑 API Keys
 
-Configura la key dentro de la app en **Configuración → API Key**.
+| Proveedor              | Enlace                                                                           | Costo              |
+| ---------------------- | -------------------------------------------------------------------------------- | ------------------ |
+| **Groq** (Recomendado) | [https://console.groq.com](https://console.groq.com)                             | 100% Gratis        |
+| Google Gemini          | [https://aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) | Gratis con límites |
+| OpenAI                 | [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)     | De pago            |
 
-## .env opcional
 
-```
+## Configura tu API Key desde:
+
+Configuración → API Key
+⚙️ Variables de entorno (Opcional)
+
+## Crear archivo .env
+
 GROQ_API_KEY=gsk_...
-```
+GEMINI_API_KEY=AIza...
+OPENAI_API_KEY=sk-...
+
+## 🛠️ Tecnologías
+React
+Node.js
+TailwindCSS
+Groq API
+Gemini API
+OpenAI API
+
+## 🎯 Objetivo
+
+Quotify AI busca simplificar el proceso de estimación y cotización de proyectos de software mediante inteligencia artificial, permitiendo ahorrar tiempo y mejorar la precisión en presupuestos tecnológicos.
